@@ -177,7 +177,9 @@ public class StoreMoreActivity extends BaseAppCompatActivity {
             if (projects == null || projects.isEmpty()) {
                 totalPages = page;
                 if (adapter.getItemCount() == 0) {
-                    showMessage("Bu listede uygulama yok.", false);
+                    String raw = SketchubAPI.lastResponse;
+                    if (raw.length() > 300) raw = raw.substring(0, 300);
+                    showMessage("Bu listede uygulama yok.\n\nSunucu yanıtı:\n" + raw, true);
                 }
                 return;
             }

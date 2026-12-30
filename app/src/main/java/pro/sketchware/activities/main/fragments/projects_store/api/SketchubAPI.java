@@ -17,6 +17,9 @@ public class SketchubAPI {
     private static final String API_PATH = "api/v3/";
     private static final String GET_PROJECTS_ENDPOINT = "get_project_list.php";
 
+    /** Last raw server response, shown on screen when a list comes back empty. */
+    public static volatile String lastResponse = "";
+
     private final String apiKey;
     private final String baseUrl;
     private final Network network = new Network();
@@ -53,6 +56,7 @@ public class SketchubAPI {
         if (scope != null) formData.put("scope", scope);
 
         network.postForm(baseUrl + GET_PROJECTS_ENDPOINT, null, formData, response -> {
+            lastResponse = response == null ? "(yanıt yok)" : response;
             if (response != null && !response.isEmpty()) {
                 try {
                     ProjectModel projectModel = gson.fromJson(response, ProjectModel.class);
