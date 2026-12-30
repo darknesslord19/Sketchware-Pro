@@ -22,7 +22,7 @@ final class StoreAdBlocker {
 
     private static final String CSS = "ins.adsbygoogle,.adsbygoogle,.google-auto-placed,.ad-banner,.ads-banner,"
             + "[id^='google_ads'],[id^='aswift'],[id^='div-gpt-ad'],[data-ad-slot],[data-ad-client],"
-            + "iframe[src*='googlesyndication'],iframe[src*='doubleclick'],[id^='container-'][id*='ad']"
+            + "iframe[src*='googlesyndication'],iframe[src*='doubleclick']"
             + "{display:none!important;height:0!important;min-height:0!important}";
 
     static final String HIDE_SCRIPT = "(function(){if(document.getElementById('sk-noads'))return;"

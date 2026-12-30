@@ -916,4 +916,8 @@ ACTION_VIEW
     <string name="property_enabled">Enabled</string>
     <string name="property_image">Image</string>
     <string name="property_custom_view_listview">Custom view</string>
+    <string name="store_address_title">Store address</string>
+    <string name="store_address_hint">Sketchub address (e.g. https://sketchub.com)</string>
+    <string name="store_address_saved">Store address saved</string>
+    <string name="store_address_reset">Default</string>
 </resources>

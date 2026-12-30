@@ -258,6 +258,10 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         navigateToProjectsFragment();
     }
 
+    public void reloadStore() {
+        if (projectsStoreFragment != null) projectsStoreFragment.reload();
+    }
+
     private Fragment getFragmentForNavId(int navItemId) {
         if (navItemId == R.id.item_projects) {
             return projectsFragment;

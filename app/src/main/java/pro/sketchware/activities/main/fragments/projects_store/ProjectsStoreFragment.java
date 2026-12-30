@@ -31,17 +31,17 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.transition.MaterialFadeThrough;
 
 import pro.sketchware.R;
+import pro.sketchware.activities.main.fragments.projects_store.api.SketchubConfig;
 import pro.sketchware.utility.SketchwareUtil;
 
 import java.io.ByteArrayInputStream;
 
 /**
  * Store sekmesi: Sketchub'ın herkese açık web sitesini gösterir. API anahtarı gerekmez.
- * Uygulama içinde yalnızca sketchub.in adresleri açılır. Bilinen reklam ağları engellenir,
+ * Uygulama içinde yalnızca Sketchub adresleri (sketchub.in, sketchub.com ve menüden ayarlanan adres) açılır. Bilinen reklam ağları engellenir,
  * dosyalar uygulama içinde indirilir.
  */
 public class ProjectsStoreFragment extends Fragment {
-    private static final String HOME = "https://web.sketchub.in/";
     /** Dış bağlantı ve indirmeler yalnızca kullanıcının dokunuşundan sonraki bu süre içinde işlenir. */
     private static final long TAP_WINDOW_MS = 60_000;
 
@@ -122,7 +122,7 @@ public class ProjectsStoreFragment extends Fragment {
         };
         view.getViewTreeObserver().addOnGlobalLayoutListener(bottomSpace);
 
-        web.loadUrl(HOME);
+        web.loadUrl(SketchubConfig.getWebHome(requireContext()));
     }
 
     @Override
@@ -165,17 +165,25 @@ public class ProjectsStoreFragment extends Fragment {
             errorView.setVisibility(View.GONE);
             web.setVisibility(View.VISIBLE);
             String current = web.getUrl();
-            web.loadUrl(current != null && isSketchub(Uri.parse(current)) ? current : HOME);
+            web.loadUrl(current != null && isSketchub(Uri.parse(current)) ? current : SketchubConfig.getWebHome(requireContext()));
         });
         layout.addView(retry, new LinearLayout.LayoutParams(-2, -2));
         layout.setVisibility(View.GONE);
         return layout;
     }
 
-    private static boolean isSketchub(Uri uri) {
-        String host = uri.getHost();
-        return "https".equals(uri.getScheme()) && host != null
-                && (host.equals("sketchub.in") || host.endsWith(".sketchub.in"));
+    private boolean isSketchub(Uri uri) {
+        return SketchubConfig.isSketchubHost(requireContext(), uri);
+    }
+
+    /** Called after the store address changed in the drawer: opens the new address. */
+    public void reload() {
+        if (web == null || getContext() == null) return;
+        failed = false;
+        errorView.setVisibility(View.GONE);
+        web.setVisibility(View.VISIBLE);
+        web.clearHistory();
+        web.loadUrl(SketchubConfig.getWebHome(requireContext()));
     }
 
     private boolean recentlyTapped() {
