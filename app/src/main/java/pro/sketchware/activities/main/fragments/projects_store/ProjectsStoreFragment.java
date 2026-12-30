@@ -97,6 +97,15 @@ public class ProjectsStoreFragment extends Fragment {
 
         errorView = createErrorView();
         root.addView(errorView, new FrameLayout.LayoutParams(-1, -1));
+
+        // Sitenin "Tüm uygulamalar" sayfası 20'de bittiği için ek liste açan düğme
+        MaterialButton more = new MaterialButton(requireContext());
+        more.setText("Daha fazla");
+        more.setOnClickListener(v -> startActivity(new Intent(requireContext(), StoreMoreActivity.class)));
+        int margin = Math.round(16 * getResources().getDisplayMetrics().density);
+        FrameLayout.LayoutParams moreParams = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
+        moreParams.setMargins(margin, margin, margin, margin * 4);
+        root.addView(more, moreParams);
         return root;
     }
 

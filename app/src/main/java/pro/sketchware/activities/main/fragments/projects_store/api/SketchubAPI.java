@@ -14,15 +14,17 @@ import pro.sketchware.utility.Network;
 public class SketchubAPI {
 
     private static final String TAG = "SketchubAPI";
-    private static final String BASE_URL = "https://sketchub.in/api/v3/";
-    private static final String GET_PROJECTS_ENDPOINT = "get_project_list";
+    private static final String API_PATH = "api/v3/";
+    private static final String GET_PROJECTS_ENDPOINT = "get_project_list.php";
 
     private final String apiKey;
+    private final String baseUrl;
     private final Network network = new Network();
     private final Gson gson = new Gson();
 
-    public SketchubAPI(String apiKey) {
+    public SketchubAPI(String apiKey, String siteUrl) {
         this.apiKey = apiKey;
+        this.baseUrl = SketchubConfig.normalize(siteUrl) + API_PATH;
     }
 
     public void getEditorsChoicerProjects(int pageNumber, Consumer<ProjectModel> consumer) {
@@ -30,20 +32,27 @@ public class SketchubAPI {
     }
 
     public void getMostDownloadedProjects(int pageNumber, Consumer<ProjectModel> consumer) {
-        getProjects("most_downloaded", pageNumber, consumer);
+        // The official Sketchub app only knows "most_liked"; fall back to it if the server returns nothing
+        getProjects("most_downloaded", pageNumber, model -> {
+            if (model == null || model.getProjects() == null || model.getProjects().isEmpty()) {
+                getProjects("most_liked", pageNumber, consumer);
+            } else {
+                consumer.accept(model);
+            }
+        });
     }
 
     public void getRecentProjects(int pageNumber, Consumer<ProjectModel> consumer) {
         getProjects(null, pageNumber, consumer);
     }
 
-    private void getProjects(String scope, int pageNumber, Consumer<ProjectModel> consumer) {
+    public void getProjects(String scope, int pageNumber, Consumer<ProjectModel> consumer) {
         Map<String, String> formData = new HashMap<>();
-        formData.put("api_key", apiKey);
+        if (apiKey != null && !apiKey.isEmpty() && !"null".equals(apiKey)) formData.put("api_key", apiKey);
         formData.put("page_number", String.valueOf(pageNumber));
         if (scope != null) formData.put("scope", scope);
 
-        network.postForm(BASE_URL + GET_PROJECTS_ENDPOINT, null, formData, response -> {
+        network.postForm(baseUrl + GET_PROJECTS_ENDPOINT, null, formData, response -> {
             if (response != null && !response.isEmpty()) {
                 try {
                     ProjectModel projectModel = gson.fromJson(response, ProjectModel.class);
