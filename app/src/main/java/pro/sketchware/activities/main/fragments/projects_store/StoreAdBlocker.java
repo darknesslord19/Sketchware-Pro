@@ -18,7 +18,9 @@ final class StoreAdBlocker {
             "highperformanceformat.com", "profitablegatecpm.com", "effectivegatecpm.com",
             "profitableratecpm.com", "onclickads.net", "onclickalgo.com", "onclckds.com", "exoclick.com",
             "exosrv.com", "adcash.com", "hilltopads.net", "juicyads.com", "trafficjunky.net",
-            "applovin.com", "unityads.unity3d.com", "an.yandex.ru", "ad-maven.com", "galaksion.com"));
+            "applovin.com", "unityads.unity3d.com", "an.yandex.ru", "ad-maven.com", "galaksion.com", "adtng.com", "a-ads.com",
+            "cpmrevenuegate.com", "ultraplatform.net", "adkernel.com", "yllix.com", "popunder.com",
+            "clickadu.com", "adcolony.com", "chartboost.com", "vungle.com", "ironsrc.com"));
 
     private static final String CSS = "ins.adsbygoogle,.adsbygoogle,.google-auto-placed,.ad-banner,.ads-banner,"
             + "[id^='google_ads'],[id^='aswift'],[id^='div-gpt-ad'],[data-ad-slot],[data-ad-client],"
