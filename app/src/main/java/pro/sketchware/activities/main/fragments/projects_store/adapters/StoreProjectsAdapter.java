@@ -21,13 +21,20 @@ import pro.sketchware.databinding.ViewStoreProjectItemBinding;
 
 public class StoreProjectsAdapter extends RecyclerView.Adapter<StoreProjectsAdapter.ViewHolder> {
 
-    private final List<ProjectModel.Project> projects;
+    private final List<ProjectModel.Project> projects = new java.util.ArrayList<>();
     private final FragmentActivity context;
     private final Gson gson = new Gson();
 
     public StoreProjectsAdapter(List<ProjectModel.Project> projects, FragmentActivity context) {
-        this.projects = projects;
+        if (projects != null) this.projects.addAll(projects);
         this.context = context;
+    }
+
+    public void addProjects(List<ProjectModel.Project> more) {
+        if (more == null || more.isEmpty()) return;
+        int start = projects.size();
+        projects.addAll(more);
+        notifyItemRangeInserted(start, more.size());
     }
 
     @NonNull

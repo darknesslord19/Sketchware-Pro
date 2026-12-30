@@ -19,6 +19,7 @@ import java.util.Date;
 
 import pro.sketchware.activities.main.fragments.projects_store.adapters.ProjectScreenshotsAdapter;
 import pro.sketchware.activities.main.fragments.projects_store.api.ProjectModel;
+import pro.sketchware.activities.main.fragments.projects_store.api.SketchubConfig;
 import pro.sketchware.databinding.FragmentStoreProjectPreviewBinding;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.utility.UI;
@@ -156,7 +157,7 @@ public class ProjectPreviewActivity extends BaseAppCompatActivity {
 
     private void openProject() {
         Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse("https://web.sketchub.in/p/" + project.getId()));
+        intent.setData(Uri.parse(SketchubConfig.getProjectWebUrl(this, project.getId())));
         startActivity(intent);
     }
 }

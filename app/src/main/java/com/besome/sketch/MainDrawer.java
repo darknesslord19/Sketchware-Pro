@@ -7,9 +7,13 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.net.Uri;
+import android.text.InputType;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.Toast;
 
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
@@ -19,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.besome.sketch.help.ProgramInfoActivity;
 import com.besome.sketch.tools.NewKeyStoreActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 
 import a.a.a.mB;
@@ -28,6 +33,7 @@ import mod.hilal.saif.activities.tools.AppSettings;
 import pro.sketchware.R;
 import pro.sketchware.activities.about.AboutActivity;
 import pro.sketchware.activities.main.activities.MainActivity;
+import pro.sketchware.activities.main.fragments.projects_store.api.SketchubConfig;
 import pro.sketchware.utility.UI;
 
 public class MainDrawer extends NavigationView {
@@ -108,10 +114,49 @@ public class MainDrawer extends NavigationView {
             Intent intent = new Intent(activity, AppSettings.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
+        } else if (id == R.id.store_address) {
+            showStoreAddressDialog(activity);
         } else if (id == R.id.create_release_keystore) {
             Intent intent = new Intent(activity, NewKeyStoreActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
+        }
+    }
+
+    private void showStoreAddressDialog(Activity activity) {
+        float density = activity.getResources().getDisplayMetrics().density;
+        int pad = (int) (24 * density);
+
+        EditText input = new EditText(activity);
+        input.setSingleLine(true);
+        input.setHint(R.string.store_address_hint);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        input.setText(SketchubConfig.getBaseUrl(activity));
+        input.setSelection(input.getText().length());
+
+        FrameLayout container = new FrameLayout(activity);
+        container.setPadding(pad, pad / 2, pad, 0);
+        container.addView(input, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.store_address_title)
+                .setView(container)
+                .setPositiveButton(R.string.common_word_save, (dialog, which) -> {
+                    SketchubConfig.setBaseUrl(activity, input.getText().toString());
+                    reloadStore(activity);
+                })
+                .setNeutralButton(R.string.store_address_reset, (dialog, which) -> {
+                    SketchubConfig.reset(activity);
+                    reloadStore(activity);
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
+    }
+
+    private void reloadStore(Activity activity) {
+        Toast.makeText(activity, R.string.store_address_saved, Toast.LENGTH_SHORT).show();
+        if (activity instanceof MainActivity mainActivity) {
+            mainActivity.reloadStore();
         }
     }
 
