@@ -47,7 +47,7 @@ public class StoreMoreActivity extends BaseAppCompatActivity {
     private int generation = 0;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         api = new SketchubAPI(BuildConfig.SKETCHUB_API_KEY, SketchubConfig.getBaseUrl(this));
 
